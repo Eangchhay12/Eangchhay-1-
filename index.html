@@ -205,13 +205,42 @@
       <p class="eyebrow">Get in touch</p>
       <h2>Contact <span class="g">me</span></h2>
       <div class="bar"></div>
-      <p class="contact-copy">Have a project in mind? Send me a message and let’s turn your idea into reality.</p>
+      <p class="contact-copy">
+        Have a project in mind? Send me a message
+        and let’s turn your idea into reality.
+      </p>
+      <p class="contact-email">
+        Email:
+        <a href="mailto:eangchhay13@gmail.com">
+          eangchhay13@gmail.com
+        </a>
+      </p>
     </div>
-    <div class="cf">
-      <input id="em" type="email" placeholder="Your email address" aria-label="Your email address">
-      <a id="send" class="btn p" href="mailto:" aria-disabled="true">Send message</a>
+
+    <form class="cf" id="contact-form">
+      <div class="contact-fields">
+        <label>
+          <span>Full name</span>
+          <input id="name" type="text" name="from_name" placeholder="Your full name" required>
+        </label>
+        <label>
+          <span>Email address</span>
+          <input id="em" type="email" name="reply_to" placeholder="you@example.com" required>
+        </label>
+      </div>
+
+      <label class="message-field">
+        <span>Message</span>
+        <textarea id="message" name="message" placeholder="Write your message..." rows="5" required></textarea>
+      </label>
+
+      <button type="submit" class="btn p" id="send">
+        <span>Send Message</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+
       <p id="email-status" role="status" aria-live="polite"></p>
-    </div>
+    </form>
   </div>
 </section>
 </main>
@@ -223,26 +252,32 @@
 </div>
 
 <script>
-  var em = document.getElementById('em');
-  var sd = document.getElementById('send');
+  var contactForm = document.getElementById('contact-form');
+  var nameInput = document.getElementById('name');
+  var emailInput = document.getElementById('em');
+  var messageInput = document.getElementById('message');
   var status = document.getElementById('email-status');
 
-  em.addEventListener('input', function () {
-    var valid = em.validity.valid && em.value.trim() !== '';
-    sd.setAttribute('aria-disabled', valid ? 'false' : 'true');
-    status.textContent = '';
-  });
+  contactForm.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-  sd.addEventListener('click', function (event) {
-    if (!em.validity.valid || em.value.trim() === '') {
-      event.preventDefault();
-      status.textContent = 'Please enter a valid email address.';
-      em.focus();
+    if (!contactForm.checkValidity()) {
+      contactForm.reportValidity();
       return;
     }
 
-    sd.href = 'mailto:?subject=' + encodeURIComponent('Portfolio enquiry') +
-      '&body=' + encodeURIComponent('Reply to: ' + em.value.trim());
+    var name = nameInput.value.trim();
+    var email = emailInput.value.trim();
+    var message = messageInput.value.trim();
+    var subject = 'Portfolio enquiry from ' + name;
+    var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+    var gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1'
+      + '&to=eangchhay13@gmail.com'
+      + '&su=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+
+    window.open(gmailUrl, '_blank', 'noopener');
+    status.textContent = 'Gmail has been opened in a new tab.';
   });
 
   var sk = document.getElementById('skills');
